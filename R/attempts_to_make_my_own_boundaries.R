@@ -16,11 +16,24 @@ subbasins_coastal <- subbasins_full |>
 mapview(subbasins_coastal)
 
 # pull out the huc10s in that boundary to work with
-huc10s_coastal <- st_intersection(subbasins_coastal,
+huc10s_coastal1 <- st_intersection(subbasins_coastal,
                                   st_transform(huc10_full,
                                                crs = st_crs(subbasins_coastal)))
+huc10s_coastal <- huc10s_coastal1 |> 
+  selectFeatures(map = m)
+
 mapview(huc10s_coastal,
-        alpha.regions = 0.1)
+        alpha.regions = 0.1) 
+
+huc10s_coastal_combined <- st_combine(huc10s_coastal) |> 
+  st_as_sf()
+
+
+my_boundaries <- mapview(huc10s_coastal_combined,
+        alpha.regions = 0.1) |> 
+  editMap()
+
+
 
 
 huc12s_coastal <- st_intersection(subbasins_coastal,
